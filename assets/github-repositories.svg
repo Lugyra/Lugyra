@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="246" viewBox="0 0 380 246" role="img" aria-labelledby="title desc">
+  <title id="title">Repository Scope</title>
+  <desc id="desc">77 public repositories. 22 my repositories. 37 organization repositories. 18 other collaborators&#x27; repositories. 8 organizations with contributions</desc>
+  <rect x=".5" y=".5" width="379" height="245" rx="12" fill="#171a2d" stroke="#41395c"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="21" y="32" font-size="19" font-weight="700" fill="#f2ecff">Repository Scope</text>
+    <text x="21" y="53" font-size="12" fill="#bab3cd">My public projects and collaborations on GitHub</text>
+    <text x="22" y="90" font-size="14" fill="#ded9e9">Public repositories</text><text x="355" y="90" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">77</text>
+    <text x="22" y="120" font-size="14" fill="#ded9e9">My repositories</text><text x="355" y="120" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">22</text>
+    <text x="22" y="150" font-size="14" fill="#ded9e9">Organization repositories</text><text x="355" y="150" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">37</text>
+    <text x="22" y="180" font-size="14" fill="#ded9e9">Other collaborators&#x27; repositories</text><text x="355" y="180" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">18</text>
+    <text x="22" y="210" font-size="14" fill="#ded9e9">Organizations with contributions</text><text x="355" y="210" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">8</text>
+  </g>
+</svg>
