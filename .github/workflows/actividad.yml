@@ -1,0 +1,32 @@
+name: Actualizar actividad del perfil
+
+on:
+  schedule:
+    - cron: '23 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actividad-del-perfil
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - run: python3 scripts/actualizar_actividad.py
+      - name: Publicar si cambió el gráfico
+        run: |
+          git add -- assets/actividad.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Actualizar gráfico de contribuciones"
+          git push origin HEAD:main

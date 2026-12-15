@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+  <title id="title">Actividad semanal en GitHub</title>
+  <desc id="desc">1 019 contribuciones visibles en el calendario público de los últimos doce meses.</desc>
+  <defs>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#60a5fa" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity=".03"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="14" fill="#0b1120"/>
+  <text x="40" y="35" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="21" font-weight="700">1 019 contribuciones</text>
+  <text x="40" y="58" fill="#aabbd4" font-family="system-ui, sans-serif" font-size="13">Últimos 12 meses · actividad agrupada por semana</text>
+  <path d="M40 83H920" stroke="#253656"/><path d="M40 118H920" stroke="#253656"/><path d="M40 153H920" stroke="#253656"/><path d="M40 188H920" stroke="#253656"/>
+  <polygon points="40,188 40.0,188.0 56.9,188.0 73.8,188.0 90.8,188.0 107.7,187.2 124.6,188.0 141.5,188.0 158.5,188.0 175.4,188.0 192.3,188.0 209.2,188.0 226.2,185.8 243.1,187.2 260.0,181.2 276.9,188.0 293.8,188.0 310.8,187.2 327.7,188.0 344.6,172.2 361.5,185.0 378.5,134.8 395.4,182.8 412.3,179.8 429.2,179.8 446.2,147.5 463.1,155.8 480.0,188.0 496.9,188.0 513.8,188.0 530.8,188.0 547.7,164.8 564.6,176.0 581.5,170.8 598.5,182.0 615.4,184.2 632.3,188.0 649.2,143.0 666.2,166.2 683.1,168.5 700.0,164.8 716.9,158.8 733.8,176.8 750.8,134.8 767.7,157.2 784.6,164.0 801.5,145.2 818.5,180.5 835.4,83.0 852.3,97.2 869.2,169.2 886.2,188.0 903.1,188.0 920.0,186.5 920,188" fill="url(#fill)"/>
+  <polyline points="40.0,188.0 56.9,188.0 73.8,188.0 90.8,188.0 107.7,187.2 124.6,188.0 141.5,188.0 158.5,188.0 175.4,188.0 192.3,188.0 209.2,188.0 226.2,185.8 243.1,187.2 260.0,181.2 276.9,188.0 293.8,188.0 310.8,187.2 327.7,188.0 344.6,172.2 361.5,185.0 378.5,134.8 395.4,182.8 412.3,179.8 429.2,179.8 446.2,147.5 463.1,155.8 480.0,188.0 496.9,188.0 513.8,188.0 530.8,188.0 547.7,164.8 564.6,176.0 581.5,170.8 598.5,182.0 615.4,184.2 632.3,188.0 649.2,143.0 666.2,166.2 683.1,168.5 700.0,164.8 716.9,158.8 733.8,176.8 750.8,134.8 767.7,157.2 784.6,164.0 801.5,145.2 818.5,180.5 835.4,83.0 852.3,97.2 869.2,169.2 886.2,188.0 903.1,188.0 920.0,186.5" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#aabbd4" font-family="system-ui, sans-serif" font-size="13"><text x="40.0" y="216">dic 25</text><text x="192.3" y="216">feb 26</text><text x="344.6" y="216">abr 26</text><text x="496.9" y="216">jun 26</text><text x="649.2" y="216">ago 26</text><text x="801.5" y="216">oct 26</text></g>
+</svg>
