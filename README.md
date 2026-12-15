@@ -98,27 +98,33 @@ An assistant that recommends movies and compares adaptations with their source b
 
 </details>
 
+---
+
 ## Tech Stack
 
 **Languages**
 
-![TypeScript, Go, Python, Rust, Java, Kotlin](https://skillicons.dev/icons?i=ts,go,python,rust,java,kotlin&theme=dark)
+[![TypeScript, JavaScript, Python, Rust, Java, Kotlin, Go](https://skillicons.dev/icons?i=ts,js,py,rust,java,kotlin,go&theme=dark)](https://skillicons.dev)
 
 **Backend**
 
-![Node.js, Express, Bun, Spring, Prisma](https://skillicons.dev/icons?i=nodejs,express,bun,spring,prisma&theme=dark)
+[![Node.js, Express, Spring, Flask, Prisma, Bun, Elysia](https://skillicons.dev/icons?i=nodejs,express,spring,flask,prisma,bun,elysia&theme=dark)](https://skillicons.dev)
 
 **Frontend**
 
-![Vue, Nuxt, React, Three.js, Vite](https://skillicons.dev/icons?i=vue,nuxtjs,react,threejs,vite&theme=dark)
+[![React, Vue, Nuxt, Three.js, Vite, Tailwind CSS](https://skillicons.dev/icons?i=react,vue,nuxtjs,threejs,vite,tailwind&theme=dark)](https://skillicons.dev)
 
 **Databases**
 
-![PostgreSQL, SQLite, Neo4j, MySQL](https://skillicons.dev/icons?i=postgres,sqlite,neo4j,mysql&theme=dark)
+[![PostgreSQL, MySQL, SQLite](https://skillicons.dev/icons?i=postgres,mysql,sqlite&theme=dark)](https://skillicons.dev)
 
 **Infrastructure & Tooling**
 
-![Linux, Docker, Git, GitHub Actions](https://skillicons.dev/icons?i=linux,docker,git,githubactions&theme=dark)
+[![Docker, GitHub Actions, Cloudflare, Linux, Git](https://skillicons.dev/icons?i=docker,githubactions,cloudflare,linux,git&theme=dark)](https://skillicons.dev)
+
+**AI & Architecture** · Model Context Protocol (MCP) · LLM integrations and evaluations · REST APIs · Role-based access control · Graph data modeling (Neo4j)
+
+---
 
 ## GitHub Analytics
 
