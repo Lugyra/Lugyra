@@ -32,52 +32,77 @@ class CalendarioPublico(HTMLParser):
                 count = label.group(1)
                 self.conteos[self.tooltip] = 0 if count == "No" else int(count.replace(",", ""))
 
-    def semanas(self):
+    def dias(self):
         if not 360 <= len(self.fechas) <= 370 or self.fechas.keys() - self.conteos.keys():
             raise ValueError("El calendario público llegó incompleto o cambió de formato.")
-        weeks = defaultdict(int)
-        for identifier, day in self.fechas.items():
-            sunday = day - timedelta(days=(day.weekday() + 1) % 7)
-            weeks[sunday] += self.conteos[identifier]
-        return sorted(weeks.items())
+        return {day: self.conteos[identifier] for identifier, day in self.fechas.items()}
 
 
-def grafico(weeks):
-    width, height = 960, 240
-    left, right, top, bottom = 40, 920, 83, 188
-    maximum = max(1, *(value for _, value in weeks))
-    points = [
-        (left + index * (right - left) / (len(weeks) - 1), bottom - count * (bottom - top) / maximum)
-        for index, (_, count) in enumerate(weeks)
-    ]
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    total = f"{sum(count for _, count in weeks):,}".replace(",", " ")
+def grafico(days):
+    first = min(days)
+    first_sunday = first - timedelta(days=(first.weekday() + 1) % 7)
+    number_of_weeks = (max(days) - first_sunday).days // 7 + 1
+    step_x = 868 / (number_of_weeks - 1)
+    palette = ["#232942", "#4d3b7c", "#7754b3", "#a17cdd", "#d8bdff"]
     months = "ene feb mar abr may jun jul ago sep oct nov dic".split()
+    weekly = defaultdict(int)
+    cells = []
     labels = []
-    for index in range(0, len(weeks), 9):
-        day = weeks[index][0]
-        x = points[index][0]
-        label = f"{months[day.month - 1]} {str(day.year)[-2:]}"
-        labels.append(f'<text x="{x:.1f}" y="216">{label}</text>')
-    grid = "".join(
-        f'<path d="M{left} {y}H{right}" stroke="#253656"/>' for y in (83, 118, 153, 188)
+    for day, count in sorted(days.items()):
+        week, weekday = divmod((day - first_sunday).days, 7)
+        weekly[week] += count
+        x, y = 38 + week * step_x, 107 + weekday * 14
+        level = sum(count >= threshold for threshold in (1, 4, 9, 20))
+        cells.append(f'<rect x="{x:.1f}" y="{y}" width="11" height="11" rx="2" fill="{palette[level]}"/>')
+        if day.day == 1:
+            labels.append(f'<text x="{min(x, 896):.1f}" y="96">{months[day.month - 1]}</text>')
+    total = f"{sum(days.values()):,}".replace(",", " ")
+    active = sum(count > 0 for count in days.values())
+    best = max(weekly.values())
+    legend = "".join(
+        f'<rect x="{827 + index * 14}" y="213" width="10" height="10" rx="2" fill="{color}"/>'
+        for index, color in enumerate(palette)
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-  <title id="title">Actividad semanal en GitHub</title>
-  <desc id="desc">{total} contribuciones visibles en el calendario público de los últimos doce meses.</desc>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
+  <title id="title">Doce meses de actividad en GitHub</title>
+  <desc id="desc">{total} contribuciones visibles en {active} días. La semana más activa tuvo {best} contribuciones.</desc>
+  <style>
+    .highlight {{ animation: scan 3.5s ease-out 1; opacity: 0 }}
+    @keyframes scan {{ 10% {{ opacity: .8 }} 85% {{ opacity: .6 }} 100% {{ transform: translateX(893px); opacity: 0 }} }}
+    @media (prefers-reduced-motion: reduce) {{ .highlight {{ animation: none }} }}
+  </style>
   <defs>
-    <linearGradient id="fill" x2="0" y2="1">
-      <stop stop-color="#60a5fa" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#60a5fa" stop-opacity=".03"/>
+    <linearGradient id="background">
+      <stop stop-color="#15172b"/>
+      <stop offset="1" stop-color="#211a38"/>
     </linearGradient>
+    <linearGradient id="light" x1="0" x2="100%">
+      <stop stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ddd6fe" stop-opacity=".28"/>
+    </linearGradient>
+    <clipPath id="calendar"><rect x="38" y="107" width="879" height="95"/></clipPath>
   </defs>
-  <rect width="960" height="240" rx="14" fill="#0b1120"/>
-  <text x="40" y="35" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="21" font-weight="700">{total} contribuciones</text>
-  <text x="40" y="58" fill="#aabbd4" font-family="system-ui, sans-serif" font-size="13">Últimos 12 meses · actividad agrupada por semana</text>
-  {grid}
-  <polygon points="{left},{bottom} {line} {right},{bottom}" fill="url(#fill)"/>
-  <polyline points="{line}" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <g fill="#aabbd4" font-family="system-ui, sans-serif" font-size="13">{"".join(labels)}</g>
+  <rect x="0.5" y="0.5" width="959" height="243" rx="13" fill="url(#background)" stroke="#44365e"/>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#f2ecff" font-size="26" font-weight="700">
+      <text x="38" y="42">{total}</text>
+      <text x="271" y="42">{active}</text>
+      <text x="484" y="42">{best}</text>
+    </g>
+    <g fill="#c2b9d5" font-size="13">
+      <text x="38" y="62">Contribuciones visibles</text>
+      <text x="271" y="62">Días activos</text>
+      <text x="484" y="62">Contribuciones en la mejor semana</text>
+    </g>
+    <g fill="#c2b9d5" font-size="12">
+      {"".join(labels)}
+      <text x="38" y="223">Calendario público de GitHub · últimos 12 meses</text>
+      <text x="785" y="222">Menos</text><text x="898" y="222">Más</text>
+    </g>
+  </g>
+  {"".join(cells)}
+  <g clip-path="url(#calendar)"><rect class="highlight" x="16" y="107" width="35" height="95" fill="url(#light)"/></g>
+  {legend}
 </svg>
 """
 
@@ -95,7 +120,7 @@ def main():
     parser = CalendarioPublico()
     parser.feed(html)
     output = Path(__file__).resolve().parents[1] / "assets" / "actividad.svg"
-    output.write_text(grafico(parser.semanas()), encoding="utf-8")
+    output.write_text(grafico(parser.dias()), encoding="utf-8")
 
 
 if __name__ == "__main__":
