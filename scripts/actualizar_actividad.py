@@ -114,8 +114,8 @@ def main():
         html = Path(sys.argv[1]).read_text(encoding="utf-8")
     else:
         request = Request(
-            "https://github.com/users/Luis-Angel-G/contributions",
-            headers={"Accept-Language": "en-US", "User-Agent": "Luis-Angel-G profile calendar"},
+            "https://github.com/users/Lugyra/contributions",
+            headers={"Accept-Language": "en-US", "User-Agent": "Lugyra profile calendar"},
         )
         with urlopen(request, timeout=20) as response:
             html = response.read().decode("utf-8")

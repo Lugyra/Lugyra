@@ -2,8 +2,8 @@
 <p align="center"><strong>Computer Science &amp; IT Engineering Student · Universidad del Valle de Guatemala</strong></p>
 
 <p align="center">
-  <a href="https://luis-angel-g.github.io/Portafolio/"><img src="./assets/portafolio.svg" height="29" alt="Open portfolio"></a>
-  <a href="https://github.com/Luis-Angel-G/Portafolio"><img src="./assets/codigo.svg" height="29" alt="View portfolio source"></a>
+  <a href="https://lugyra.github.io/Portafolio/"><img src="./assets/portafolio.svg" height="29" alt="Open portfolio"></a>
+  <a href="https://github.com/Lugyra/Portafolio"><img src="./assets/codigo.svg" height="29" alt="View portfolio source"></a>
   <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/"><img src="./assets/linkedin.svg" height="29" alt="LinkedIn"></a>
 </p>
 
@@ -36,7 +36,7 @@ An interactive portfolio that presents my projects through a game-inspired inter
 
 **TypeScript · Three.js · Vite**
 
-[Live demo](https://luis-angel-g.github.io/Portafolio/) · [Source](https://github.com/Luis-Angel-G/Portafolio)
+[Live demo](https://lugyra.github.io/Portafolio/) · [Source](https://github.com/Lugyra/Portafolio)
 
 </td>
 </tr>
@@ -62,7 +62,7 @@ A team project that uses a graph database to recommend games. I contributed to t
 
 **Python · Flask · Neo4j · React**
 
-[Backend](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos) · [Frontend](https://github.com/Luis-Angel-G/Frontend-P2-Algoritmos)
+[Backend](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos) · [Frontend](https://github.com/Lugyra/Frontend-P2-Algoritmos)
 
 </td>
 </tr>
@@ -98,11 +98,11 @@ A team project that recommends films and compares adaptations with their source 
 <summary><strong>More projects</strong></summary>
 
 - **[Kame House Ray Tracer](https://github.com/Graficas-por-Computadora-2026/Proyecto-2-Raytracing)** · A computer graphics project in Rust featuring a CPU ray tracer with BVH acceleration and parallel rendering.
-- **[Bodegas de Licores](https://luis-angel-g.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm)** · A team e-commerce project for managing products, inventory, and promotions. The link opens the public walkthrough.
+- **[Bodegas de Licores](https://lugyra.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm)** · A team e-commerce project for managing products, inventory, and promotions. The link opens the public walkthrough.
 - **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · A sales and inventory system. My contributions included transactional stock updates, role-based permissions, and reports.
 - **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · An Android app built with Kotlin and Jetpack Compose. I worked on meal scanning, calorie estimation, and recipe integration.
 - **[Conneto](https://github.com/24750Montenegro/Conneto-back)** · A team task-management project. I worked on the Spring Boot task service and endpoints and on the [task table in the frontend](https://github.com/24750Montenegro/Conneto-front).
-- **[Huffman Compressor](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · I implemented file compression and decompression in Java using Huffman coding.
+- **[Huffman Compressor](https://github.com/Lugyra/Compresor-y-descompresor-de-archivos)** · I implemented file compression and decompression in Java using Huffman coding.
 
 </details>
 
@@ -137,15 +137,15 @@ A team project that recommends films and compares adaptations with their source 
 ## GitHub Analytics
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Luis-Angel-G&amp;theme=2077" width="320" alt="Visible GitHub activity and stars on my public repositories">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Lugyra&amp;theme=2077" width="320" alt="Visible GitHub activity and stars on my public repositories">
   <img src="./assets/github-languages.svg" width="320" alt="Top five primary languages by count of public repositories I own or contributed to">
 </p>
 <p align="center">
   <img src="./assets/github-commit-languages.svg" width="320" alt="Top five repository languages by count of GitHub-attributed commits in public repositories">
-  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3&amp;card_width=340&amp;card_height=200&amp;disable_animations=true" width="320" alt="GitHub contribution streaks">
+  <img src="https://streak-stats.demolab.com?user=Lugyra&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3&amp;card_width=340&amp;card_height=200&amp;disable_animations=true" width="320" alt="GitHub contribution streaks">
 </p>
 
-[![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)
+[![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Lugyra#contribution-activity)
 
 <details>
 <summary>How these charts are counted</summary>

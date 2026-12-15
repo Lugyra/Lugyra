@@ -9,7 +9,7 @@ import subprocess
 from time import sleep
 
 
-LOGIN = "Luis-Angel-G"
+LOGIN = "Lugyra"
 REPO_REF = "id visibility"
 REPO_DETAILS = "id visibility owner { login __typename } primaryLanguage { name color }"
 PAGE_SIZE = 100
