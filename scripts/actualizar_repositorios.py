@@ -2,6 +2,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
+from math import tau
 from pathlib import Path
 import re
 import subprocess
@@ -138,19 +139,39 @@ def language_card(projects):
     remaining = sum(count for _, count in ranking[5:])
     if remaining:
         rows.append(("Other", remaining))
-    bars = []
+    legend = []
+    segments = []
+    offset = 0
+    circumference = tau * 47
     for index, (name, count) in enumerate(rows):
-        y = 84 + index * 23
+        y = 65 + index * 20
         color = colors.get(name, "")
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
             color = "#ab93ef"
-        width = 145 * count / rows[0][1]
-        bars.append(f'<text x="22" y="{y}" font-size="13" fill="#ded9e9">{escape(name)}</text>'
-                    f'<rect x="160" y="{y - 10}" width="{width:.1f}" height="9" rx="3" fill="{color}"/>'
-                    f'<text x="355" y="{y}" text-anchor="end" font-size="13" fill="#ded9e9">{count}</text>')
-    bars.append(f'<text x="22" y="234" font-size="11" fill="#bab3cd">One primary language per repository · {len(preferred)} classified</text>')
-    description = "Repositories by primary language. " + ". ".join(f"{name}: {count}" for name, count in rows)
-    return card("Languages by Repository", description, 246, "\n    ".join(bars))
+        share = count * circumference / len(preferred)
+        visible = max(share - 1.5, share * 0.8)
+        segments.append(
+            f'<circle cx="230" cy="120" r="47" stroke="{color}" '
+            f'stroke-dasharray="{visible:.3f} {circumference - visible:.3f}" stroke-dashoffset="{-offset:.3f}"/>'
+        )
+        legend.append(f'<rect x="41" y="{y - 7}" width="11" height="11" fill="{color}"/>'
+                      f'<text x="57" y="{y + 4}">{escape(name)}</text>')
+        offset += share
+    description = (
+        f"Primary languages across {len(preferred)} classified public repositories, including organizations. "
+        + ". ".join(f"{name}: {count}" for name, count in rows)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
+  <title id="title">Top Languages by Repo</title>
+  <desc id="desc">{escape(description)}</desc>
+  <rect width="340" height="200" rx="6" fill="#1a1b27"/>
+  <g font-family="Arial, sans-serif">
+    <text x="30" y="40" font-size="22" fill="#70a5fd">Top Languages by Repo</text>
+    <g font-size="14" fill="#38bdae">{"".join(legend)}</g>
+  </g>
+  <g fill="none" stroke-width="23" transform="rotate(-90 230 120)">{"".join(segments)}</g>
+</svg>
+"""
 
 
 def main():
