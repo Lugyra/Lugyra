@@ -7,83 +7,88 @@
   <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/"><img src="./assets/linkedin.svg" height="29" alt="LinkedIn"></a>
 </p>
 
-I enjoy breaking down unfamiliar problems, turning ideas into working software, and checking that it behaves as intended. I've worked on web applications, data models, recommendation algorithms, and interactive tools in both individual and team projects. I'm interested in learning how experienced teams build, test, secure, and operate software.
+Through individual and collaborative university projects, I've worked with web applications, algorithms, databases, computer graphics, and AI.
+
+I'm particularly interested in software engineering and game development. I enjoy understanding how systems work, from how applications manage data to how renderers draw a scene. I'm continuously strengthening my technical foundations and learning to design, build, test, and maintain reliable software.
 
 ## Featured Projects
 
-<table>
+<table role="presentation">
 <tr>
-<td width="50%" valign="top">
-
-### 🧩 First-Order Logic Explorer
-
-An interactive tool for checking whether a formula holds in a finite model. I implemented model and countermodel search and a step-by-step view of the evaluation tree.
-
-**Go · WebAssembly · TypeScript**
-
-[![Live demo](https://img.shields.io/badge/Live%20demo-4c3682?style=flat-square&logo=webassembly&logoColor=white)](https://marcelodetlefsen.github.io/proy3-logica/)
-[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/MarceloDetlefsen/proy3-logica)
-
-</td>
-<td width="50%" valign="top">
-
-### 🎮 Game Recommender
-
-I designed the ranking algorithm that turns likes, dislikes, game similarities, and friends' interests into personalized recommendations.
-
-**Python · Flask · Neo4j · React**
-
-[![Backend](https://img.shields.io/badge/Backend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos)
-[![Frontend](https://img.shields.io/badge/Frontend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/Luis-Angel-G/Frontend-P2-Algoritmos)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🛒 Bodegas de Licores
-
-An e-commerce and inventory platform. I contributed to catalog filters, stock by branch, and promotions. I also worked on security headers and logging for rejected requests.
-
-**Vue · TypeScript · Express · PostgreSQL**
-
-[![Recorded demo](https://img.shields.io/badge/Recorded%20demo-4c3682?style=flat-square&logoColor=white)](https://luis-angel-g.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm)
-
-</td>
-<td width="50%" valign="top">
-
-### 🧪 AEQUVG Portal
-
-The portal for UVG's Chemistry Student Association. I worked on thesis search and categories, comment moderation, and tests.
-
-**Nuxt · Elysia · Prisma · PostgreSQL**
-
-[![Frontend](https://img.shields.io/badge/Frontend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/alemanuel18/aequvg-frontend)
-[![API](https://img.shields.io/badge/API-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/alemanuel18/aequvg-backend)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td>
 
 ### 🪐 SpaceTravel
 
-An explorable solar system with CPU rasterization and shading. I implemented planetary navigation and distance-based levels of detail.
+An explorable solar system rendered on the CPU. I worked on spacecraft navigation and distance-based levels of detail for the planets.
 
 **Rust · raylib**
 
-[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel)
+[View project](https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel)
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td>
+
+### 🕹️ Victory Grid Portfolio
+
+An interactive portfolio that presents my projects through a game-inspired interface. I worked on the TypeScript navigation and state management and used Three.js for WebGL effects.
+
+**TypeScript · Three.js · Vite**
+
+[Live demo](https://luis-angel-g.github.io/Portafolio/) · [Source](https://github.com/Luis-Angel-G/Portafolio)
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🧩 First-Order Logic Explorer
+
+A team project for evaluating formulas in finite models. I contributed to model and countermodel search and implemented a step-by-step view of the evaluation tree.
+
+**Go · WebAssembly · TypeScript**
+
+[Live demo](https://marcelodetlefsen.github.io/proy3-logica/) · [Source](https://github.com/MarceloDetlefsen/proy3-logica)
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🎮 Game Recommender
+
+A team project that uses a graph database to recommend games. I contributed to the recommendation endpoint and tuned how preferences, game similarity, and friends' interests affect the ranking.
+
+**Python · Flask · Neo4j · React**
+
+[Backend](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos) · [Frontend](https://github.com/Luis-Angel-G/Frontend-P2-Algoritmos)
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🧪 AEQUVG Portal
+
+The website for UVG's Chemistry Student Association. I contributed to the thesis catalog and category filters, comment moderation, and integration tests.
+
+**Nuxt · Elysia · Prisma · PostgreSQL**
+
+[Frontend](https://github.com/alemanuel18/aequvg-frontend) · [API](https://github.com/alemanuel18/aequvg-backend)
+
+</td>
+</tr>
+<tr>
+<td>
 
 ### 🎬 Mook / Selma
 
-An assistant that recommends movies and compares adaptations with their source books. I worked on the agent's responses, references, and evaluations.
+A team project that recommends films and compares adaptations with their source books. I worked on comparison responses, source references, and a versioned evaluation runner.
 
 **TypeScript · MCP · WebSocket**
 
-[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/AI-Engineering-Creativity-2026/Proyecto-1)
+[View project](https://github.com/AI-Engineering-Creativity-2026/Proyecto-1)
 
 </td>
 </tr>
@@ -92,15 +97,18 @@ An assistant that recommends movies and compares adaptations with their source b
 <details>
 <summary><strong>More projects</strong></summary>
 
-- **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · A sales and inventory system with transactional stock updates, role-based permissions, and reports.
+- **[Kame House Ray Tracer](https://github.com/Graficas-por-Computadora-2026/Proyecto-2-Raytracing)** · A computer graphics project in Rust featuring a CPU ray tracer with BVH acceleration and parallel rendering.
+- **[Bodegas de Licores](https://luis-angel-g.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm)** · A team e-commerce project for managing products, inventory, and promotions. The link opens the public walkthrough.
+- **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · A sales and inventory system. My contributions included transactional stock updates, role-based permissions, and reports.
 - **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · An Android app built with Kotlin and Jetpack Compose. I worked on meal scanning, calorie estimation, and recipe integration.
-- **[Huffman Compressor](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · A Java tool for compressing and decompressing text files.
+- **[Conneto](https://github.com/24750Montenegro/Conneto-back)** · A team task-management project. I worked on the Spring Boot task service and endpoints and on the [task table in the frontend](https://github.com/24750Montenegro/Conneto-front).
+- **[Huffman Compressor](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · I implemented file compression and decompression in Java using Huffman coding.
 
 </details>
 
 ---
 
-## Tech Stack
+## Technologies I've Worked With
 
 **Languages**
 
@@ -108,7 +116,7 @@ An assistant that recommends movies and compares adaptations with their source b
 
 **Backend**
 
-[![Node.js, Express, Spring, Flask, Prisma, Bun, Elysia](https://skillicons.dev/icons?i=nodejs,express,spring,flask,prisma,bun,elysia&theme=dark)](https://skillicons.dev)
+[![Node.js, Express, Spring Boot, Flask, Prisma, Bun, Elysia](https://skillicons.dev/icons?i=nodejs,express,spring,flask,prisma,bun,elysia&theme=dark)](https://skillicons.dev)
 
 **Frontend**
 
@@ -116,13 +124,13 @@ An assistant that recommends movies and compares adaptations with their source b
 
 **Databases**
 
-[![PostgreSQL, MySQL, SQLite](https://skillicons.dev/icons?i=postgres,mysql,sqlite&theme=dark)](https://skillicons.dev)
+[![PostgreSQL, MySQL, SQLite](https://skillicons.dev/icons?i=postgres,mysql,sqlite&theme=dark)](https://skillicons.dev) · Neo4j
 
 **Infrastructure & Tooling**
 
-[![Docker, GitHub Actions, Cloudflare, Linux, Git](https://skillicons.dev/icons?i=docker,githubactions,cloudflare,linux,git&theme=dark)](https://skillicons.dev)
+[![Docker, GitHub Actions, Linux, Git](https://skillicons.dev/icons?i=docker,githubactions,linux,git&theme=dark)](https://skillicons.dev)
 
-**AI & Architecture** · Model Context Protocol (MCP) · LLM integrations and evaluations · REST APIs · Role-based access control · Graph data modeling (Neo4j)
+**AI & Architecture** · Model Context Protocol (MCP) · LLM integrations and evaluations · REST APIs · Role-based access control
 
 ---
 
@@ -130,19 +138,19 @@ An assistant that recommends movies and compares adaptations with their source b
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Luis-Angel-G&amp;theme=2077" width="320" alt="Visible GitHub activity and stars on my public repositories">
-  <img src="./assets/github-languages.svg" width="320" alt="Primary languages across my public repositories and the public projects I contributed to">
+  <img src="./assets/github-languages.svg" width="320" alt="Top five primary languages by count of public repositories I own or contributed to">
 </p>
 <p align="center">
-  <img src="./assets/github-commit-languages.svg" width="320" alt="My commits in public projects grouped by the primary language of each repository, including organizations">
+  <img src="./assets/github-commit-languages.svg" width="320" alt="Top five repository languages by count of GitHub-attributed commits in public repositories">
   <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3&amp;card_width=340&amp;card_height=200&amp;disable_animations=true" width="320" alt="GitHub contribution streaks">
 </p>
 
 [![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)
 
 <details>
-<summary>Repository coverage</summary>
+<summary>How these charts are counted</summary>
 
-Both charts use the primary language GitHub assigns to each public repository, including organization projects. The first counts repositories. The second counts commits GitHub attributes to me in those repositories.
+The repository chart counts public repositories I own or have contributed to, including organization projects. The commit chart groups my GitHub-attributed commits in those repositories by the repository's current primary language. This counts commits at the repository level, independent of the languages of the files changed. Each wheel shows up to five languages and scales its slices to those shown. The calendar uses the contribution totals visible on my public GitHub profile.
 
 ![Public repository coverage, including organization and collaborator repositories](./assets/github-repositories.svg)
 

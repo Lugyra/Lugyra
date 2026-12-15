@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -13,29 +13,42 @@ class CalendarioPublico(HTMLParser):
         self.fechas = {}
         self.conteos = {}
         self.tooltip = None
+        self.tooltip_text = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "td" and "data-date" in attributes and "id" in attributes:
-            self.fechas[attributes["id"]] = date.fromisoformat(attributes["data-date"])
+            identifier = attributes["id"]
+            if identifier in self.fechas:
+                raise ValueError("Duplicate day cell in GitHub's contribution calendar.")
+            self.fechas[identifier] = date.fromisoformat(attributes["data-date"])
         if tag == "tool-tip":
             self.tooltip = attributes.get("for")
+            self.tooltip_text = []
 
     def handle_endtag(self, tag):
-        if tag == "tool-tip":
+        if tag == "tool-tip" and self.tooltip:
+            text = " ".join("".join(self.tooltip_text).split())
+            label = re.match(r"(No|[\d,]+) contributions? on\b", text)
+            if label:
+                count = label.group(1)
+                value = 0 if count == "No" else int(count.replace(",", ""))
+                if self.tooltip in self.conteos and self.conteos[self.tooltip] != value:
+                    raise ValueError("Conflicting counts in GitHub's contribution calendar.")
+                self.conteos[self.tooltip] = value
             self.tooltip = None
 
     def handle_data(self, data):
         if self.tooltip:
-            label = re.match(r"(No|[\d,]+) contributions? on\b", data.strip())
-            if label:
-                count = label.group(1)
-                self.conteos[self.tooltip] = 0 if count == "No" else int(count.replace(",", ""))
+            self.tooltip_text.append(data)
 
     def dias(self):
         if not 360 <= len(self.fechas) <= 370 or self.fechas.keys() - self.conteos.keys():
-            raise ValueError("El calendario público llegó incompleto o cambió de formato.")
-        return {day: self.conteos[identifier] for identifier, day in self.fechas.items()}
+            raise ValueError("GitHub's public contribution calendar is incomplete or has changed format.")
+        days = {day: self.conteos[identifier] for identifier, day in self.fechas.items()}
+        if len(days) != len(self.fechas) or (max(days) - min(days)).days != len(days) - 1:
+            raise ValueError("GitHub's contribution calendar contains duplicate or missing dates.")
+        return days
 
 
 def grafico(days):
@@ -108,8 +121,12 @@ def main():
             html = response.read().decode("utf-8")
     parser = CalendarioPublico()
     parser.feed(html)
+    parser.close()
+    days = parser.dias()
+    if len(sys.argv) != 2 and not -1 <= (datetime.now(timezone.utc).date() - max(days)).days <= 2:
+        raise ValueError("GitHub's public contribution calendar is out of date.")
     output = Path(__file__).resolve().parents[1] / "assets" / "actividad.svg"
-    output.write_text(grafico(parser.dias()), encoding="utf-8")
+    output.write_text(grafico(days), encoding="utf-8")
 
 
 if __name__ == "__main__":

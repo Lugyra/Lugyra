@@ -1,29 +1,31 @@
-name: Actualizar actividad del perfil
+name: Refresh GitHub Analytics
 
 on:
   schedule:
     - cron: '23 11 * * 1'
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
   group: actividad-del-perfil
 
 jobs:
   actualizar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           ref: main
-      - run: python3 scripts/actualizar_actividad.py
-      - run: python3 scripts/actualizar_repositorios.py
+      - name: Generate activity calendar
+        run: python3 scripts/actualizar_actividad.py
+      - name: Generate public repository and language cards
+        run: python3 scripts/actualizar_repositorios.py
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Publicar si cambió el gráfico
+      - name: Publish changed analytics
         run: |
           git add -- assets/actividad.svg assets/github-repositories.svg assets/github-languages.svg assets/github-commit-languages.svg
           if git diff --cached --quiet; then

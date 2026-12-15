@@ -6,10 +6,13 @@ from math import tau
 from pathlib import Path
 import re
 import subprocess
+from time import sleep
 
 
 LOGIN = "Luis-Angel-G"
-REPO = "nameWithOwner isPrivate owner { login __typename } primaryLanguage { name color }"
+REPO_REF = "id visibility"
+REPO_DETAILS = "id visibility owner { login __typename } primaryLanguage { name color }"
+PAGE_SIZE = 100
 CONTRIBUTIONS = (
     "commitContributionsByRepository",
     "issueContributionsByRepository",
@@ -18,47 +21,73 @@ CONTRIBUTIONS = (
 )
 
 
-def user_query(fields, variables="", **values):
-    response = subprocess.run(
-        ["gh", "api", "graphql", "--input", "-"],
-        input=json.dumps({
-            "query": f"query($login: String!{variables}) {{ user(login: $login) {{ {fields} }} }}",
-            "variables": {"login": LOGIN, **values},
-        }),
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    if response.returncode:
-        raise RuntimeError(response.stderr.strip() or "GitHub GraphQL request failed.")
+def github_query(query, variables):
+    request = json.dumps({"query": query, "variables": variables})
+    for attempt in range(3):
+        try:
+            response = subprocess.run(
+                ["gh", "api", "graphql", "--input", "-"],
+                input=request,
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+        except subprocess.TimeoutExpired as error:
+            if attempt == 2:
+                raise RuntimeError("GitHub GraphQL did not respond within 30 seconds.") from error
+        else:
+            if response.returncode == 0:
+                break
+            retryable = re.search(r"\bHTTP (429|5\d\d)\b", response.stderr)
+            if attempt == 2 or not retryable:
+                # Report the status without printing a response that may contain account data.
+                status = re.search(r"\bHTTP \d{3}\b", response.stderr)
+                detail = f" ({status.group()})" if status else ""
+                raise RuntimeError(f"GitHub GraphQL request failed{detail}.")
+        sleep(2 ** attempt)
     data = json.loads(response.stdout)
-    if data.get("errors") or not data.get("data", {}).get("user"):
-        raise RuntimeError("GitHub returned incomplete profile data.")
-    return data["data"]["user"]
+    if data.get("errors") or not isinstance(data.get("data"), dict):
+        raise RuntimeError("GitHub returned incomplete GraphQL data.")
+    return data["data"]
+
+
+def user_query(fields, variables="", **values):
+    data = github_query(
+        f"query($login: String!{variables}) {{ user(login: $login) {{ {fields} }} }}",
+        {"login": LOGIN, **values},
+    )
+    if not data.get("user"):
+        raise RuntimeError("GitHub returned no profile data.")
+    return data["user"]
 
 
 def pages(field, arguments, selection):
     cursor = None
+    seen_cursors = set()
     while True:
         page = user_query(
-            f"""{field}(first: 100, after: $cursor {arguments}) {{
+            f"""{field}(first: {PAGE_SIZE}, after: $cursor {arguments}) {{
               nodes {{ {selection} }}
               pageInfo {{ hasNextPage endCursor }}
             }}""",
             ", $cursor: String",
             cursor=cursor,
         )[field]
-        yield from page["nodes"]
-        if not page["pageInfo"]["hasNextPage"]:
+        yield from (node for node in page["nodes"] if node is not None)
+        page_info = page["pageInfo"]
+        if not page_info["hasNextPage"]:
             return
-        cursor = page["pageInfo"]["endCursor"]
+        cursor = page_info["endCursor"]
+        if not cursor or cursor in seen_cursors:
+            raise RuntimeError(f"GitHub pagination stalled on {field}.")
+        seen_cursors.add(cursor)
 
 
 def history(start, end):
     # Split busy date ranges when GitHub caps repositories or days with commits.
     fields = " ".join(
-        f"{field}(maxRepositories: 100) {{ repository {{ {REPO} }} "
-        + ("contributions(first: 100) { nodes { commitCount } pageInfo { hasNextPage } } "
+        f"{field}(maxRepositories: {PAGE_SIZE}) {{ repository {{ {REPO_REF} }} "
+        + (f"contributions(first: {PAGE_SIZE}) {{ nodes {{ commitCount }} pageInfo {{ hasNextPage }} }} "
            if field == "commitContributionsByRepository" else "")
         + "}"
         for field in CONTRIBUTIONS
@@ -70,7 +99,7 @@ def history(start, end):
         end=end.isoformat(),
     )["contributionsCollection"]
     commit_groups = collection["commitContributionsByRepository"]
-    if any(len(group) == 100 for group in collection.values()) or any(
+    if any(len(group) >= PAGE_SIZE for group in collection.values()) or any(
         entry["contributions"]["pageInfo"]["hasNextPage"] for entry in commit_groups
     ):
         if end - start < timedelta(days=1):
@@ -86,30 +115,49 @@ def history(start, end):
             yield entry["repository"], sum(day["commitCount"] for day in days)
 
 
+def repository_details(public_ids):
+    ids = sorted(public_ids)
+    for index in range(0, len(ids), PAGE_SIZE):
+        batch = ids[index:index + PAGE_SIZE]
+        data = github_query(
+            f"query($ids: [ID!]!) {{ nodes(ids: $ids) {{ ... on Repository {{ {REPO_DETAILS} }} }} }}",
+            {"ids": batch},
+        )
+        nodes = data["nodes"]
+        if len(nodes) != len(batch):
+            raise RuntimeError("GitHub returned an incomplete repository batch.")
+        # A repository can become inaccessible or change visibility between requests.
+        yield from (repo for repo in nodes if repo and repo.get("visibility") == "PUBLIC")
+
+
 def public_repositories():
-    own = pages("repositories", ", privacy: PUBLIC, ownerAffiliations: OWNER", REPO)
-    recent = pages("repositoriesContributedTo", ", privacy: PUBLIC, includeUserRepositories: false", REPO)
-    discussions = pages("repositoryDiscussions", "", f"repository {{ {REPO} }}")
-    discussion_comments = pages("repositoryDiscussionComments", "", f"discussion {{ repository {{ {REPO} }} }}")
-    sources = [own, recent, (item["repository"] for item in discussions),
-               (item["discussion"]["repository"] for item in discussion_comments if item["discussion"])]
-    projects = {
-        repository["nameWithOwner"].casefold(): repository
+    own = pages("repositories", ", privacy: PUBLIC, ownerAffiliations: OWNER", REPO_REF)
+    recent = pages("repositoriesContributedTo", ", privacy: PUBLIC, includeUserRepositories: false", REPO_REF)
+    discussions = pages("repositoryDiscussions", "", f"repository {{ {REPO_REF} }}")
+    discussion_comments = pages("repositoryDiscussionComments", "", f"discussion {{ repository {{ {REPO_REF} }} }}")
+    sources = (
+        own,
+        recent,
+        (item["repository"] for item in discussions),
+        (item["discussion"]["repository"] for item in discussion_comments if item["discussion"]),
+    )
+    public_ids = {
+        repository["id"]
         for source in sources
         for repository in source
-        if repository and not repository["isPrivate"]
+        if repository and repository["visibility"] == "PUBLIC"
     }
     commit_counts = Counter()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc).replace(microsecond=0)
     years = user_query("contributionsCollection { contributionYears }")["contributionsCollection"]["contributionYears"]
     for year in sorted(set(years) | {now.year}):
         start = datetime(year, 1, 1, tzinfo=timezone.utc)
         end = min(datetime(year + 1, 1, 1, tzinfo=timezone.utc) - timedelta(seconds=1), now)
         for repository, commits in history(start, end):
-            if repository and not repository["isPrivate"]:
-                name = repository["nameWithOwner"].casefold()
-                projects[name] = repository
-                commit_counts[name] += commits
+            if repository and repository["visibility"] == "PUBLIC":
+                public_ids.add(repository["id"])
+                commit_counts[repository["id"]] += commits
+    projects = {repo["id"]: repo for repo in repository_details(public_ids)}
     return projects, commit_counts
 
 
@@ -147,7 +195,7 @@ def project_card(projects):
     return card("Repository Scope", description, 246, "\n    ".join(rows))
 
 
-def language_card(title, counts, colors, description):
+def language_card(title, counts, colors, unit, description):
     ranking = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     rows = ranking[:5]
     chart_total = sum(count for _, count in rows)
@@ -169,14 +217,17 @@ def language_card(title, counts, colors, description):
         legend.append(f'<rect x="41" y="{y - 7}" width="11" height="11" fill="{color}"/>'
                       f'<text x="57" y="{y + 4}">{escape(name)}</text>')
         offset += share
-    description += " " + ". ".join(f"{name}: {count}" for name, count in ranking)
+    total = sum(counts.values())
+    footer = f"Top {len(rows)} shown · {chart_total:,} of {total:,} {unit}" if rows else f"No classified {unit} found."
+    description += " " + footer + " " + ". ".join(f"{name}: {count}" for name, count in ranking)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
   <rect width="340" height="200" rx="6" fill="#141321"/>
   <g font-family="Arial, sans-serif">
-    <text x="30" y="40" font-size="22" fill="#ff0055">{escape(title)}</text>
+    <text x="22" y="35" font-size="18" fill="#ff537f">{escape(title)}</text>
     <g font-size="14" fill="#03d8f3">{"".join(legend)}</g>
+    <text x="22" y="189" font-size="11" fill="#c2b9d5">{escape(footer)}</text>
   </g>
   <g fill="none" stroke-width="23" transform="rotate(-90 230 120)">{"".join(segments)}</g>
 </svg>
@@ -190,23 +241,23 @@ def main():
     by_repo = Counter()
     by_commit = Counter()
     colors = {}
-    for slug, repository in projects.items():
+    for repo_id, repository in projects.items():
         language = repository["primaryLanguage"]
         if language is None:
             continue
         name = language["name"]
         colors[name] = language["color"] or ""
         by_repo[name] += 1
-        if commit_counts[slug]:
-            by_commit[name] += commit_counts[slug]
+        if commit_counts[repo_id]:
+            by_commit[name] += commit_counts[repo_id]
     assets = Path(__file__).resolve().parents[1] / "assets"
     (assets / "github-repositories.svg").write_text(project_card(projects.values()), encoding="utf-8")
     (assets / "github-languages.svg").write_text(language_card(
-        "Top Languages by Repo", by_repo, colors,
+        "Repositories by Primary Language", by_repo, colors, "repositories",
         f"Top five primary languages across {sum(by_repo.values())} classified public repositories, including organizations.",
     ), encoding="utf-8")
     (assets / "github-commit-languages.svg").write_text(language_card(
-        "Top Languages by Commit", by_commit, colors,
+        "Commits by Repository Language", by_commit, colors, "commits",
         f"{sum(by_commit.values()):,} GitHub-attributed commits grouped by the primary language of each public repository, including organizations.",
     ), encoding="utf-8")
 
