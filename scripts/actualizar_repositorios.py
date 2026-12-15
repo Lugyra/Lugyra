@@ -16,7 +16,6 @@ CONTRIBUTIONS = (
     "pullRequestContributionsByRepository",
     "pullRequestReviewContributionsByRepository",
 )
-HOUR = timedelta(hours=1)
 
 
 def user_query(fields, variables="", **values):
@@ -56,23 +55,35 @@ def pages(field, arguments, selection):
 
 
 def history(start, end):
-    # GitHub caps each list at 100 repositories. Split busy periods to avoid truncation.
-    fields = " ".join(f"{field}(maxRepositories: 100) {{ repository {{ {REPO} }} }}" for field in CONTRIBUTIONS)
+    # Split busy date ranges when GitHub caps repositories or days with commits.
+    fields = " ".join(
+        f"{field}(maxRepositories: 100) {{ repository {{ {REPO} }} "
+        + ("contributions(first: 100) { nodes { commitCount } pageInfo { hasNextPage } } "
+           if field == "commitContributionsByRepository" else "")
+        + "}"
+        for field in CONTRIBUTIONS
+    )
     collection = user_query(
         f"contributionsCollection(from: $start, to: $end) {{ {fields} }}",
         ", $start: DateTime!, $end: DateTime!",
         start=start.isoformat(),
         end=end.isoformat(),
     )["contributionsCollection"]
-    if any(len(group) == 100 for group in collection.values()):
-        if end - start <= HOUR:
-            raise RuntimeError("GitHub's contribution limit was reached within one hour.")
-        midpoint = start + (end - start) // 2
-        yield from history(start, midpoint)
+    commit_groups = collection["commitContributionsByRepository"]
+    if any(len(group) == 100 for group in collection.values()) or any(
+        entry["contributions"]["pageInfo"]["hasNextPage"] for entry in commit_groups
+    ):
+        if end - start < timedelta(days=1):
+            raise RuntimeError("GitHub's contribution limit was reached within one day.")
+        midpoint = (start + (end - start) // 2).replace(hour=0, minute=0, second=0, microsecond=0)
+        midpoint = max(midpoint, start + timedelta(days=1))
+        yield from history(start, midpoint - timedelta(seconds=1))
         yield from history(midpoint, end)
         return
     for group in collection.values():
-        yield from (entry["repository"] for entry in group)
+        for entry in group:
+            days = entry.get("contributions", {}).get("nodes", [])
+            yield entry["repository"], sum(day["commitCount"] for day in days)
 
 
 def public_repositories():
@@ -82,18 +93,24 @@ def public_repositories():
     discussion_comments = pages("repositoryDiscussionComments", "", f"discussion {{ repository {{ {REPO} }} }}")
     sources = [own, recent, (item["repository"] for item in discussions),
                (item["discussion"]["repository"] for item in discussion_comments if item["discussion"])]
+    projects = {
+        repository["nameWithOwner"].casefold(): repository
+        for source in sources
+        for repository in source
+        if repository and not repository["isPrivate"]
+    }
+    commit_counts = Counter()
     now = datetime.now(timezone.utc)
     years = user_query("contributionsCollection { contributionYears }")["contributionsCollection"]["contributionYears"]
     for year in sorted(set(years) | {now.year}):
         start = datetime(year, 1, 1, tzinfo=timezone.utc)
         end = min(datetime(year + 1, 1, 1, tzinfo=timezone.utc) - timedelta(seconds=1), now)
-        sources.append(history(start, end))
-    return {
-        repository["nameWithOwner"].casefold(): repository
-        for source in sources
-        for repository in source
-        if repository and not repository["isPrivate"]
-    }.values()
+        for repository, commits in history(start, end):
+            if repository and not repository["isPrivate"]:
+                name = repository["nameWithOwner"].casefold()
+                projects[name] = repository
+                commit_counts[name] += commits
+    return projects, commit_counts
 
 
 def card(title, description, height, content):
@@ -130,10 +147,7 @@ def project_card(projects):
     return card("Repository Scope", description, 246, "\n    ".join(rows))
 
 
-def language_card(projects):
-    preferred = [repo["primaryLanguage"] for repo in projects if repo["primaryLanguage"]]
-    counts = Counter(language["name"] for language in preferred)
-    colors = {language["name"]: language["color"] or "" for language in preferred}
+def language_card(title, counts, colors, description):
     ranking = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     rows = ranking[:5]
     chart_total = sum(count for _, count in rows)
@@ -155,16 +169,13 @@ def language_card(projects):
         legend.append(f'<rect x="41" y="{y - 7}" width="11" height="11" fill="{color}"/>'
                       f'<text x="57" y="{y + 4}">{escape(name)}</text>')
         offset += share
-    description = (
-        f"Top five primary languages across {len(preferred)} classified public repositories, including organizations. "
-        + ". ".join(f"{name}: {count}" for name, count in ranking)
-    )
+    description += " " + ". ".join(f"{name}: {count}" for name, count in ranking)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
-  <title id="title">Top Languages by Repo</title>
+  <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
   <rect width="340" height="200" rx="6" fill="#141321"/>
   <g font-family="Arial, sans-serif">
-    <text x="30" y="40" font-size="22" fill="#ff0055">Top Languages by Repo</text>
+    <text x="30" y="40" font-size="22" fill="#ff0055">{escape(title)}</text>
     <g font-size="14" fill="#03d8f3">{"".join(legend)}</g>
   </g>
   <g fill="none" stroke-width="23" transform="rotate(-90 230 120)">{"".join(segments)}</g>
@@ -173,12 +184,31 @@ def language_card(projects):
 
 
 def main():
-    projects = list(public_repositories())
+    projects, commit_counts = public_repositories()
     if not projects:
         raise RuntimeError("No public repositories found.")
+    by_repo = Counter()
+    by_commit = Counter()
+    colors = {}
+    for slug, repository in projects.items():
+        language = repository["primaryLanguage"]
+        if language is None:
+            continue
+        name = language["name"]
+        colors[name] = language["color"] or ""
+        by_repo[name] += 1
+        if commit_counts[slug]:
+            by_commit[name] += commit_counts[slug]
     assets = Path(__file__).resolve().parents[1] / "assets"
-    (assets / "github-repositories.svg").write_text(project_card(projects), encoding="utf-8")
-    (assets / "github-languages.svg").write_text(language_card(projects), encoding="utf-8")
+    (assets / "github-repositories.svg").write_text(project_card(projects.values()), encoding="utf-8")
+    (assets / "github-languages.svg").write_text(language_card(
+        "Top Languages by Repo", by_repo, colors,
+        f"Top five primary languages across {sum(by_repo.values())} classified public repositories, including organizations.",
+    ), encoding="utf-8")
+    (assets / "github-commit-languages.svg").write_text(language_card(
+        "Top Languages by Commit", by_commit, colors,
+        f"{sum(by_commit.values()):,} GitHub-attributed commits grouped by the primary language of each public repository, including organizations.",
+    ), encoding="utf-8")
 
 
 if __name__ == "__main__":

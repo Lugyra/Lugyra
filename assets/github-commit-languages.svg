@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
+  <title id="title">Top Languages by Commit</title>
+  <desc id="desc">1,899 GitHub-attributed commits grouped by the primary language of each public repository, including organizations. Java: 835. TypeScript: 333. Rust: 270. Python: 144. Vue: 105. Kotlin: 85. Go: 38. CSS: 36. JavaScript: 24. Jupyter Notebook: 10. Haskell: 8. PHP: 7. HTML: 4</desc>
+  <rect width="340" height="200" rx="6" fill="#141321"/>
+  <g font-family="Arial, sans-serif">
+    <text x="30" y="40" font-size="22" fill="#ff0055">Top Languages by Commit</text>
+    <g font-size="14" fill="#03d8f3"><rect x="41" y="58" width="11" height="11" fill="#b07219"/><text x="57" y="69">Java</text><rect x="41" y="78" width="11" height="11" fill="#3178c6"/><text x="57" y="89">TypeScript</text><rect x="41" y="98" width="11" height="11" fill="#dea584"/><text x="57" y="109">Rust</text><rect x="41" y="118" width="11" height="11" fill="#3572A5"/><text x="57" y="129">Python</text><rect x="41" y="138" width="11" height="11" fill="#41b883"/><text x="57" y="149">Vue</text></g>
+  </g>
+  <g fill="none" stroke-width="23" transform="rotate(-90 230 120)"><circle cx="230" cy="120" r="47" stroke="#b07219" stroke-dasharray="144.667 150.643" stroke-dashoffset="0.000"/><circle cx="230" cy="120" r="47" stroke="#3178c6" stroke-dasharray="56.792 238.518" stroke-dashoffset="-146.167"/><circle cx="230" cy="120" r="47" stroke="#dea584" stroke-dasharray="45.764 249.546" stroke-dashoffset="-204.459"/><circle cx="230" cy="120" r="47" stroke="#3572A5" stroke-dasharray="23.707 271.602" stroke-dashoffset="-251.722"/><circle cx="230" cy="120" r="47" stroke="#41b883" stroke-dasharray="16.880 278.429" stroke-dashoffset="-276.929"/></g>
+</svg>

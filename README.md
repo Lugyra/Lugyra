@@ -133,7 +133,8 @@ An assistant that recommends movies and compares adaptations with their source b
   <img src="./assets/github-languages.svg" width="320" alt="Primary languages across my public repositories and the public projects I contributed to">
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3" width="510" alt="GitHub contribution streaks">
+  <img src="./assets/github-commit-languages.svg" width="320" alt="My commits in public projects grouped by the primary language of each repository, including organizations">
+  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3&amp;card_width=340&amp;card_height=200&amp;disable_animations=true" width="320" alt="GitHub contribution streaks">
 </p>
 
 [![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)
@@ -141,7 +142,7 @@ An assistant that recommends movies and compares adaptations with their source b
 <details>
 <summary>Repository coverage</summary>
 
-Each classified public repository is counted once under the primary language GitHub assigns it. The chart shows the five most common languages across my own repositories and projects I contributed to.
+Both charts use the primary language GitHub assigns to each public repository, including organization projects. The first counts repositories. The second counts commits GitHub attributes to me in those repositories.
 
 ![Public repository coverage, including organization and collaborator repositories](./assets/github-repositories.svg)
 
