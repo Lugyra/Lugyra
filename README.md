@@ -93,7 +93,7 @@ An assistant that recommends movies and compares adaptations with their source b
 <summary><strong>More projects</strong></summary>
 
 - **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · A sales and inventory system with transactional stock updates, role-based permissions, and reports.
-- **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · An Android app built with Kotlin and Jetpack Compose. I contributed to the recipe integration and meal logging flow.
+- **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · An Android app built with Kotlin and Jetpack Compose. I worked on meal scanning, calorie estimation, and recipe integration.
 - **[Huffman Compressor](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · A Java tool for compressing and decompressing text files.
 
 </details>
@@ -140,6 +140,8 @@ An assistant that recommends movies and compares adaptations with their source b
 
 <details>
 <summary>Repository coverage</summary>
+
+Each classified public repository is counted once under the primary language GitHub assigns it. The chart shows the five most common languages across my own repositories and projects I contributed to.
 
 ![Public repository coverage, including organization and collaborator repositories](./assets/github-repositories.svg)
 
