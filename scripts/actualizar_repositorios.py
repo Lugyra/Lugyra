@@ -100,7 +100,7 @@ def card(title, description, height, content):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="380" height="{height}" viewBox="0 0 380 {height}" role="img" aria-labelledby="title desc">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
-  <rect x=".5" y=".5" width="379" height="{height - 1}" rx="12" fill="#171a2d" stroke="#41395c"/>
+  <rect x=".5" y=".5" width="379" height="{height - 1}" rx="12" fill="#141321" stroke="#37304b"/>
   <g font-family="system-ui, sans-serif">
     <text x="21" y="32" font-size="19" font-weight="700" fill="#f2ecff">{escape(title)}</text>
     <text x="21" y="53" font-size="12" fill="#bab3cd">My public projects and collaborations on GitHub</text>
@@ -125,7 +125,7 @@ def project_card(projects):
     for index, (label, value) in enumerate(metrics):
         y = 90 + index * 30
         rows.append(f'<text x="22" y="{y}" font-size="14" fill="#ded9e9">{escape(label)}</text>'
-                    f'<text x="355" y="{y}" text-anchor="end" font-size="17" font-weight="650" fill="#cfbbff">{value}</text>')
+                    f'<text x="355" y="{y}" text-anchor="end" font-size="17" font-weight="650" fill="#03d8f3">{value}</text>')
     description = ". ".join(f"{value} {label.lower()}" for label, value in metrics)
     return card("Repository Scope", description, 246, "\n    ".join(rows))
 
@@ -136,9 +136,7 @@ def language_card(projects):
     colors = {language["name"]: language["color"] or "" for language in preferred}
     ranking = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     rows = ranking[:5]
-    remaining = sum(count for _, count in ranking[5:])
-    if remaining:
-        rows.append(("Other", remaining))
+    chart_total = sum(count for _, count in rows)
     legend = []
     segments = []
     offset = 0
@@ -148,7 +146,7 @@ def language_card(projects):
         color = colors.get(name, "")
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
             color = "#ab93ef"
-        share = count * circumference / len(preferred)
+        share = count * circumference / chart_total
         visible = max(share - 1.5, share * 0.8)
         segments.append(
             f'<circle cx="230" cy="120" r="47" stroke="{color}" '
@@ -158,16 +156,16 @@ def language_card(projects):
                       f'<text x="57" y="{y + 4}">{escape(name)}</text>')
         offset += share
     description = (
-        f"Primary languages across {len(preferred)} classified public repositories, including organizations. "
-        + ". ".join(f"{name}: {count}" for name, count in rows)
+        f"Top five primary languages across {len(preferred)} classified public repositories, including organizations. "
+        + ". ".join(f"{name}: {count}" for name, count in ranking)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" role="img" aria-labelledby="title desc">
   <title id="title">Top Languages by Repo</title>
   <desc id="desc">{escape(description)}</desc>
-  <rect width="340" height="200" rx="6" fill="#1a1b27"/>
+  <rect width="340" height="200" rx="6" fill="#141321"/>
   <g font-family="Arial, sans-serif">
-    <text x="30" y="40" font-size="22" fill="#70a5fd">Top Languages by Repo</text>
-    <g font-size="14" fill="#38bdae">{"".join(legend)}</g>
+    <text x="30" y="40" font-size="22" fill="#ff0055">Top Languages by Repo</text>
+    <g font-size="14" fill="#03d8f3">{"".join(legend)}</g>
   </g>
   <g fill="none" stroke-width="23" transform="rotate(-90 230 120)">{"".join(segments)}</g>
 </svg>

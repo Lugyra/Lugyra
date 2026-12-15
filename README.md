@@ -129,11 +129,11 @@ An assistant that recommends movies and compares adaptations with their source b
 ## GitHub Analytics
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Luis-Angel-G&amp;theme=tokyonight" width="320" alt="Visible GitHub activity and stars on my public repositories">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Luis-Angel-G&amp;theme=2077" width="320" alt="Visible GitHub activity and stars on my public repositories">
   <img src="./assets/github-languages.svg" width="320" alt="Primary languages across my public repositories and the public projects I contributed to">
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true" width="510" alt="GitHub contribution streaks">
+  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true&amp;background=141321&amp;ring=03D8F3&amp;fire=03D8F3&amp;currStreakLabel=03D8F3" width="510" alt="GitHub contribution streaks">
 </p>
 
 [![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)

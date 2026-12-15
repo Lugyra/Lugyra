@@ -43,7 +43,7 @@ def grafico(days):
     first_sunday = first - timedelta(days=(first.weekday() + 1) % 7)
     number_of_weeks = (max(days) - first_sunday).days // 7 + 1
     step_x = 868 / (number_of_weeks - 1)
-    palette = ["#232942", "#4d3b7c", "#7754b3", "#a17cdd", "#d8bdff"]
+    palette = ["#25263b", "#244966", "#24749a", "#32b4cf", "#73f5e8"]
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
     weekly = defaultdict(int)
     cells = []
@@ -68,13 +68,13 @@ def grafico(days):
   <desc id="desc">{total} visible contributions across {active} active days. The busiest week had {best} contributions.</desc>
   <defs>
     <linearGradient id="background">
-      <stop stop-color="#15172b"/>
-      <stop offset="1" stop-color="#211a38"/>
+      <stop stop-color="#141321"/>
+      <stop offset="1" stop-color="#1f1930"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="959" height="243" rx="13" fill="url(#background)" stroke="#44365e"/>
+  <rect x="0.5" y="0.5" width="959" height="243" rx="13" fill="url(#background)" stroke="#37304b"/>
   <g font-family="system-ui, sans-serif">
-    <g fill="#f2ecff" font-size="26" font-weight="700">
+    <g fill="#97ecf4" font-size="26" font-weight="700">
       <text x="38" y="42">{total}</text>
       <text x="271" y="42">{active}</text>
       <text x="484" y="42">{best}</text>
