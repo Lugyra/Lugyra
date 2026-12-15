@@ -1,75 +1,133 @@
 <h1 align="center">Luis Angel Girón Arévalo</h1>
-
-<p align="center"><strong>Desarrollo full-stack · Sistemas interactivos</strong></p>
+<p align="center"><strong>Computer Science &amp; IT Engineering Student · Universidad del Valle de Guatemala</strong></p>
 
 <p align="center">
-  <a href="https://luis-angel-g.github.io/Portafolio/"><img src="./assets/portafolio.svg" height="29" alt="Abrir portafolio"></a>
-  <a href="https://github.com/Luis-Angel-G/Portafolio"><img src="./assets/codigo.svg" height="29" alt="Ver el código del portafolio"></a>
+  <a href="https://luis-angel-g.github.io/Portafolio/"><img src="./assets/portafolio.svg" height="29" alt="Open portfolio"></a>
+  <a href="https://github.com/Luis-Angel-G/Portafolio"><img src="./assets/codigo.svg" height="29" alt="View portfolio source"></a>
   <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/"><img src="./assets/linkedin.svg" height="29" alt="LinkedIn"></a>
 </p>
 
-Estudio Ingeniería en Ciencias de la Computación y Tecnologías de la Información en la **Universidad del Valle de Guatemala**, donde también fui auxiliar de Matemáticas. Me interesa construir productos web con una base de datos bien diseñada y aplicaciones que vuelvan visibles procesos complejos, como la evaluación de una fórmula lógica o el renderizado de una escena 3D.
+I enjoy breaking down unfamiliar problems, turning ideas into working software, and checking that it behaves as intended. I've worked on web applications, data models, recommendation algorithms, and interactive tools in both individual and team projects. I'm interested in learning how experienced teams build, test, secure, and operate software.
 
-## Proyectos destacados
-
-### Evaluador semántico de lógica
-
-**Go · WebAssembly · TypeScript** &nbsp; | &nbsp; [Probar en el navegador](https://marcelodetlefsen.github.io/proy3-logica/) · [Ver código](https://github.com/MarceloDetlefsen/proy3-logica)
-
-Un laboratorio para comprobar fórmulas de lógica de primer orden y entender por qué son verdaderas o falsas. Implementé la búsqueda de modelos y contraejemplos finitos y una vista que revela el árbol de evaluación paso a paso. La demo ejecuta el motor en un Web Worker mediante WebAssembly.
+## Featured Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3>Bodegas de Licores</h3>
-<p><code>Vue</code> <code>TypeScript</code> <code>Express</code> <code>PostgreSQL</code></p>
-<p>Plataforma de comercio e inventario. Contribuí a los filtros del catálogo, la disponibilidad por sucursal, las promociones y la validación de flujos administrativos.</p>
-<p><a href="https://luis-angel-g.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm"><strong>Ver demo grabada</strong></a></p>
+
+### 🧩 First-Order Logic Explorer
+
+An interactive tool for checking whether a formula holds in a finite model. I implemented model and countermodel search and a step-by-step view of the evaluation tree.
+
+**Go · WebAssembly · TypeScript**
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-4c3682?style=flat-square&logo=webassembly&logoColor=white)](https://marcelodetlefsen.github.io/proy3-logica/)
+[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/MarceloDetlefsen/proy3-logica)
+
 </td>
 <td width="50%" valign="top">
-<h3>Portal AEQUVG</h3>
-<p><code>Nuxt</code> <code>Elysia</code> <code>Prisma</code> <code>PostgreSQL</code></p>
-<p>Portal de la Asociación de Estudiantes de Química de la UVG. Trabajé en la búsqueda y clasificación del catálogo de tesis, la moderación de comentarios y las pruebas.</p>
-<p><a href="https://github.com/alemanuel18/aequvg-frontend"><strong>Frontend</strong></a> · <a href="https://github.com/alemanuel18/aequvg-backend">API</a></p>
+
+### 🎮 Game Recommender
+
+I designed the ranking algorithm that turns likes, dislikes, game similarities, and friends' interests into personalized recommendations.
+
+**Python · Flask · Neo4j · React**
+
+[![Backend](https://img.shields.io/badge/Backend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos)
+[![Frontend](https://img.shields.io/badge/Frontend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/Luis-Angel-G/Frontend-P2-Algoritmos)
+
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3>SpaceTravel</h3>
-<p><code>Rust</code> <code>raylib</code></p>
-<p>Sistema solar explorable con un renderizador que calcula rasterización, profundidad y sombreado en CPU. Implementé la navegación entre planetas y niveles de detalle según la distancia.</p>
-<p><a href="https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel"><strong>Ver proyecto</strong></a></p>
+
+### 🛒 Bodegas de Licores
+
+An e-commerce and inventory platform. I contributed to catalog filters, stock by branch, and promotions. I also worked on security headers and logging for rejected requests.
+
+**Vue · TypeScript · Express · PostgreSQL**
+
+[![Recorded demo](https://img.shields.io/badge/Recorded%20demo-4c3682?style=flat-square&logoColor=white)](https://luis-angel-g.github.io/Portafolio/assets/Projects/demos/bodegasdelicores.webm)
+
 </td>
 <td width="50%" valign="top">
-<h3>Mook / Selma</h3>
-<p><code>TypeScript</code> <code>MCP</code> <code>WebSocket</code></p>
-<p>Asistente que recomienda películas y compara adaptaciones con sus libros. Trabajé en el flujo de respuestas, la presentación de referencias y las pruebas de evaluación del agente.</p>
-<p><a href="https://github.com/AI-Engineering-Creativity-2026/Proyecto-1"><strong>Ver proyecto</strong></a></p>
+
+### 🧪 AEQUVG Portal
+
+The portal for UVG's Chemistry Student Association. I worked on thesis search and categories, comment moderation, and tests.
+
+**Nuxt · Elysia · Prisma · PostgreSQL**
+
+[![Frontend](https://img.shields.io/badge/Frontend-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/alemanuel18/aequvg-frontend)
+[![API](https://img.shields.io/badge/API-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/alemanuel18/aequvg-backend)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🪐 SpaceTravel
+
+An explorable solar system with CPU rasterization and shading. I implemented planetary navigation and distance-based levels of detail.
+
+**Rust · raylib**
+
+[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel)
+
+</td>
+<td width="50%" valign="top">
+
+### 🎬 Mook / Selma
+
+An assistant that recommends movies and compares adaptations with their source books. I worked on the agent's responses, references, and evaluations.
+
+**TypeScript · MCP · WebSocket**
+
+[![Source](https://img.shields.io/badge/Source-22263f?style=flat-square&logo=github&logoColor=white)](https://github.com/AI-Engineering-Creativity-2026/Proyecto-1)
+
 </td>
 </tr>
 </table>
 
 <details>
-<summary><strong>Más proyectos</strong></summary>
+<summary><strong>More projects</strong></summary>
 
-- **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · Sistema individual de ventas e inventario. Implementé transacciones para mantener el stock consistente, permisos por rol y reportes.
-- **[Recomendador de videojuegos](https://github.com/MagicBag-tab/Proyecto_2_Algoritmos_y_Estructuras_de_Datos)** · Diseñé la puntuación que combina preferencias, similitud entre juegos e intereses de amigos. Usamos Neo4j, Flask y [React](https://github.com/Luis-Angel-G/Frontend-P2-Algoritmos).
-- **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · Aplicación Android en Kotlin y Jetpack Compose. Colaboré en la integración de recetas y el flujo de registro de comidas.
-- **[Compresor Huffman](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · Compresión y descompresión de archivos de texto en Java.
+- **[KStore Galaxy](https://github.com/Base-de-Datos-1-2026/Proyecto-2)** · A sales and inventory system with transactional stock updates, role-based permissions, and reports.
+- **[MoodNutri](https://github.com/Programacion-de-Plataformas-Mobiles/MoodNutri)** · An Android app built with Kotlin and Jetpack Compose. I contributed to the recipe integration and meal logging flow.
+- **[Huffman Compressor](https://github.com/Luis-Angel-G/Compresor-y-descompresor-de-archivos)** · A Java tool for compressing and decompressing text files.
 
 </details>
 
-## Stack por área
+## Tech Stack
 
-**Web y móvil**<br>
-![TypeScript, Vue, Nuxt, React y Kotlin](./assets/stack-web.svg)
+**Languages**
 
-**Servicios y datos**<br>
-![Go, Bun, Elysia, PostgreSQL y Neo4j](./assets/stack-datos.svg)
+![TypeScript, Go, Python, Rust, Java, Kotlin](https://skillicons.dev/icons?i=ts,go,python,rust,java,kotlin&theme=dark)
 
-**Renderizado y entrega**<br>
-![Rust, raylib, Three.js, Docker y GitHub Actions](./assets/stack-render.svg)
+**Backend**
 
-## Actividad en GitHub
+![Node.js, Express, Bun, Spring, Prisma](https://skillicons.dev/icons?i=nodejs,express,bun,spring,prisma&theme=dark)
 
-[![Calendario de los últimos 12 meses con contribuciones visibles, días activos y mejor semana.](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)
+**Frontend**
+
+![Vue, Nuxt, React, Three.js, Vite](https://skillicons.dev/icons?i=vue,nuxtjs,react,threejs,vite&theme=dark)
+
+**Databases**
+
+![PostgreSQL, SQLite, Neo4j, MySQL](https://skillicons.dev/icons?i=postgres,sqlite,neo4j,mysql&theme=dark)
+
+**Infrastructure & Tooling**
+
+![Linux, Docker, Git, GitHub Actions](https://skillicons.dev/icons?i=linux,docker,git,githubactions&theme=dark)
+
+## GitHub Analytics
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Luis-Angel-G&amp;theme=tokyonight" width="320" alt="GitHub activity summary">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Luis-Angel-G&amp;theme=tokyonight" width="320" alt="Languages by public repository">
+</p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=Luis-Angel-G&amp;theme=tokyonight&amp;hide_border=true" width="510" alt="GitHub contribution streaks">
+</p>
+
+[![Public contribution calendar for the last 12 months](./assets/actividad.svg)](https://github.com/Luis-Angel-G#contribution-activity)

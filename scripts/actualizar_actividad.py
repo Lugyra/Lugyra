@@ -44,7 +44,7 @@ def grafico(days):
     number_of_weeks = (max(days) - first_sunday).days // 7 + 1
     step_x = 868 / (number_of_weeks - 1)
     palette = ["#232942", "#4d3b7c", "#7754b3", "#a17cdd", "#d8bdff"]
-    months = "ene feb mar abr may jun jul ago sep oct nov dic".split()
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
     weekly = defaultdict(int)
     cells = []
     labels = []
@@ -56,7 +56,7 @@ def grafico(days):
         cells.append(f'<rect x="{x:.1f}" y="{y}" width="11" height="11" rx="2" fill="{palette[level]}"/>')
         if day.day == 1:
             labels.append(f'<text x="{min(x, 896):.1f}" y="96">{months[day.month - 1]}</text>')
-    total = f"{sum(days.values()):,}".replace(",", " ")
+    total = f"{sum(days.values()):,}"
     active = sum(count > 0 for count in days.values())
     best = max(weekly.values())
     legend = "".join(
@@ -64,23 +64,13 @@ def grafico(days):
         for index, color in enumerate(palette)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
-  <title id="title">Doce meses de actividad en GitHub</title>
-  <desc id="desc">{total} contribuciones visibles en {active} días. La semana más activa tuvo {best} contribuciones.</desc>
-  <style>
-    .highlight {{ animation: scan 3.5s ease-out 1; opacity: 0 }}
-    @keyframes scan {{ 10% {{ opacity: .8 }} 85% {{ opacity: .6 }} 100% {{ transform: translateX(893px); opacity: 0 }} }}
-    @media (prefers-reduced-motion: reduce) {{ .highlight {{ animation: none }} }}
-  </style>
+  <title id="title">Twelve months of GitHub activity</title>
+  <desc id="desc">{total} visible contributions across {active} active days. The busiest week had {best} contributions.</desc>
   <defs>
     <linearGradient id="background">
       <stop stop-color="#15172b"/>
       <stop offset="1" stop-color="#211a38"/>
     </linearGradient>
-    <linearGradient id="light" x1="0" x2="100%">
-      <stop stop-color="#a78bfa" stop-opacity="0"/>
-      <stop offset="1" stop-color="#ddd6fe" stop-opacity=".28"/>
-    </linearGradient>
-    <clipPath id="calendar"><rect x="38" y="107" width="879" height="95"/></clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="959" height="243" rx="13" fill="url(#background)" stroke="#44365e"/>
   <g font-family="system-ui, sans-serif">
@@ -90,18 +80,17 @@ def grafico(days):
       <text x="484" y="42">{best}</text>
     </g>
     <g fill="#c2b9d5" font-size="13">
-      <text x="38" y="62">Contribuciones visibles</text>
-      <text x="271" y="62">Días activos</text>
-      <text x="484" y="62">Contribuciones en la mejor semana</text>
+      <text x="38" y="62">Visible contributions</text>
+      <text x="271" y="62">Active days</text>
+      <text x="484" y="62">Contributions in the busiest week</text>
     </g>
     <g fill="#c2b9d5" font-size="12">
       {"".join(labels)}
-      <text x="38" y="223">Calendario público de GitHub · últimos 12 meses</text>
-      <text x="785" y="222">Menos</text><text x="898" y="222">Más</text>
+      <text x="38" y="223">Public GitHub calendar · last 12 months</text>
+      <text x="785" y="222">Less</text><text x="898" y="222">More</text>
     </g>
   </g>
   {"".join(cells)}
-  <g clip-path="url(#calendar)"><rect class="highlight" x="16" y="107" width="35" height="95" fill="url(#light)"/></g>
   {legend}
 </svg>
 """
